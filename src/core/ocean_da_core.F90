@@ -34,7 +34,6 @@ module ocean_da_core_mod
                                horiz_interp_new,      &
                                horiz_interp,          &
                                horiz_interp_del
-  use horiz_interp_bilinear_mod, only : horiz_interp_bilinear_new
   use constants_mod, only : DEG_TO_RAD
   ! ODA_tools modules
   use ocean_da_types_mod, only : ocean_profile_type, grid_type
@@ -1591,8 +1590,8 @@ contains
        else ! tripolar grids
           lon_out(1,1) = lon*DEG_TO_RAD
           lat_out(1,1) = lat*DEG_TO_RAD
-          call horiz_interp_bilinear_new (Interp, T_grid%x*DEG_TO_RAD, T_grid%y*DEG_TO_RAD,&
-               & lon_out, lat_out, new_search=.true., no_crash_when_not_found=.true.)
+          call horiz_interp_new (Interp, T_grid%x*DEG_TO_RAD, T_grid%y*DEG_TO_RAD,&
+               & lon_out, lat_out, interp_method="bilinear", new_search=.true., no_crash_when_not_found=.true.)
 
           if ( Interp%horizInterpReals8_type%wti(1,1,2) < 1.0 ) then
              i0 = Interp%i_lon(1,1,1)
